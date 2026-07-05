@@ -1,0 +1,127 @@
+Build a context-aware AI research assistant. The system first parses the paper into structured components, then dynamically assembles task-specific context before invoking the LLM. This reduces token usage, improves relevance, and enables specialized analyses such as novelty detection, methodology explanation, and evidence-based critique.
+
+
+
+Parser - Lamaindex
+Model - Gemini 
+
+**Architecture**
+
+                    Frontend (Next.js)
+                           │
+                    Upload PDF / Ask Question
+                           │
+                           ▼
+                  FastAPI Backend (API)
+                           │
+         ┌─────────────────┴─────────────────┐
+         │                                   │
+         ▼                                   ▼
+  Document Processing                 AI Intelligence
+         │                                   │
+   Save PDF (temporary)              Context Selector
+         │                                   │
+   Parse PDF (Docling)               Prompt Builder
+         │                                   │
+ Generate Structured JSON            Gemini API
+         │
+   Delete PDF                                │
+         └──────────────┬────────────────────┘
+                        │
+              Store Analysis Results
+                        │
+                        ▼
+             SQLite / JSON Storage
+                        │
+                        ▼
+                 Return Results to UI
+
+
+**Flow**
+
+PDF
+   │
+   ▼
+Document Parser
+   │
+   ▼
+Structured Paper JSON
+   │
+   ▼
+Context Selector
+   │
+   ├── Summary
+   ├── Novelty
+   ├── Methodology
+   ├── Figures
+   ├── Citations
+   └── Comparison
+   │
+   ▼
+Gemini
+   │
+   ▼
+Structured JSON Response
+   │
+   ▼
+Dashboard
+
+Parser → converts PDF into structured JSON.
+Intelligence Layer → selects context and calls Gemini.
+Presentation Layer → displays results in a clean dashboard.
+
+**Example**
+Suppose the user clicks "Explain Methodology":
+
+Parsed JSON
+      │
+      ▼
+Context Selector
+      │
+      ├── Abstract
+      ├── Introduction
+      ├── Methodology
+      └── Related Figure Captions
+              │
+              ▼
+      Prompt Builder
+              │
+              ▼
+        Gemini API
+              │
+              ▼
+{
+  "summary": "...",
+  "key_steps": [...],
+  "assumptions": [...],
+  "limitations": [...]
+}
+              │
+              ▼
+Frontend Cards
+
+**Tech Stack**
+
+| Layer                      | Technology                        | Why                                                           |
+| -------------------------- | --------------------------------- | ------------------------------------------------------------- |
+| Frontend                   | Next.js (React + TypeScript)      | Fast development, App Router, great ecosystem                 |
+| UI                         | Tailwind CSS + shadcn/ui          | Clean, professional UI with minimal effort                    |
+| Icons                      | Lucide React                      | Lightweight, consistent icons                                 |
+| File Upload                | React Dropzone                    | Drag-and-drop PDF upload                                      |
+| Backend                    | FastAPI (Python)                  | High performance, easy AI integration                         |
+| API Validation             | Pydantic                          | Built into FastAPI, excellent data models                     |
+| PDF Parser                 | **Docling**                       | Produces structured document output suitable for AI workflows |
+| OCR (optional)             | Tesseract or EasyOCR              | Only needed for scanned PDFs                                  |
+| AI Model                   | Google Gemini 2.5 Flash / Pro     | Reasoning, summarization, extraction, Q&A                     |
+| AI SDK                     | Google Gen AI Python SDK          | Official Gemini SDK                                           |
+| Database                   | SQLite                            | Simple, sufficient for a capstone                             |
+| File Storage               | Local filesystem                  | Easy to manage during development                             |
+| Background Jobs (optional) | FastAPI BackgroundTasks or Celery | Process large PDFs asynchronously                             |
+| Authentication (optional)  | Clerk or Firebase Auth            | If you want user accounts                                     |
+| Deployment (Frontend)      | Vercel                            | Excellent for Next.js                                         |
+| Deployment (Backend)       | Railway or Render                 | Simple FastAPI deployment                                     |
+| Version Control            | Git + GitHub                      | Standard collaboration and portfolio                          |
+| API Testing                | Postman or Bruno                  | Test backend endpoints                                        |
+
+Leave a placeholder for Gemini API. I will add it myself. I will be using Google AI Studio API.
+

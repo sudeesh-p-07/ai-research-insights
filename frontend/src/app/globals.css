@@ -1,0 +1,113 @@
+@import "tailwindcss";
+
+:root {
+  --background: #09080f;
+  --foreground: #e4e2ec;
+  --card-bg: rgba(18, 16, 28, 0.7);
+  --card-hover-bg: rgba(26, 24, 42, 0.85);
+  --border: rgba(139, 92, 246, 0.15);
+  --border-focus: rgba(139, 92, 246, 0.4);
+  --primary: #8b5cf6;
+  --primary-hover: #a78bfa;
+  --accent: #d946ef;
+  --muted: #9590a8;
+  --muted-dark: #5c5770;
+  --font-sans: 'Outfit', 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+@theme {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card-bg: var(--card-bg);
+  --color-card-hover: var(--card-hover-bg);
+  --color-accent-border: var(--border);
+  --color-primary-color: var(--primary);
+  --color-accent-pink: var(--accent);
+  --color-text-muted: var(--muted);
+  --font-sans: var(--font-sans);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(139, 92, 246, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(217, 70, 239, 0.05) 0%, transparent 40%);
+  background-attachment: fixed;
+  overflow-x: hidden;
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+}
+
+.glass-interactive {
+  background: var(--card-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-interactive:hover {
+  background: var(--card-hover-bg);
+  border-color: var(--border-focus);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 30px -10px rgba(139, 92, 246, 0.25);
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(9, 8, 15, 0.5);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(139, 92, 246, 0.3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(139, 92, 246, 0.6);
+}
+
+/* Animation utilities */
+@keyframes pulseGlow {
+  0%, 100% {
+    opacity: 0.5;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.05);
+  }
+}
+
+.glow-overlay {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: -1;
+  animation: pulseGlow 8s infinite ease-in-out;
+}
+
+.glow-violet {
+  background: rgba(139, 92, 246, 0.15);
+  width: 300px;
+  height: 300px;
+}
+
+.glow-magenta {
+  background: rgba(217, 70, 239, 0.12);
+  width: 250px;
+  height: 250px;
+}
