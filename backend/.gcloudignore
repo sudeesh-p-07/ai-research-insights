@@ -1,0 +1,13 @@
+# Ignore local python virtualenv and caches during gcloud upload
+.gcloudignore
+.git
+.gitignore
+.venv/
+__pycache__/
+*.pyc
+data/
+uploads/
+.env
+test_backend.py
+*.db
+*.log
